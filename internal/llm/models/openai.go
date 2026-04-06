@@ -3,6 +3,10 @@ package models
 const (
 	ProviderOpenAI ModelProvider = "openai"
 
+	GPT54     ModelID = "gpt-5.4"
+	GPT54Pro  ModelID = "gpt-5.4-pro"
+	GPT54Mini ModelID = "gpt-5.4-mini"
+	GPT54Nano ModelID = "gpt-5.4-nano"
 	GPT41        ModelID = "gpt-4.1"
 	GPT41Mini    ModelID = "gpt-4.1-mini"
 	GPT41Nano    ModelID = "gpt-4.1-nano"
@@ -18,6 +22,60 @@ const (
 )
 
 var OpenAIModels = map[ModelID]Model{
+	GPT54: {
+		ID:                  GPT54,
+		Name:                "GPT-5.4",
+		Provider:            ProviderOpenAI,
+		APIModel:            "gpt-5.4",
+		CostPer1MIn:         5.00,
+		CostPer1MInCached:   1.25,
+		CostPer1MOutCached:  0.0,
+		CostPer1MOut:        20.00,
+		ContextWindow:       1_000_000,
+		DefaultMaxTokens:    50000,
+		CanReason:           true,
+		SupportsAttachments: true,
+	},
+	GPT54Pro: {
+		ID:                  GPT54Pro,
+		Name:                "GPT-5.4 Pro",
+		Provider:            ProviderOpenAI,
+		APIModel:            "gpt-5.4-pro",
+		CostPer1MIn:         50.00,
+		CostPer1MInCached:   12.50,
+		CostPer1MOutCached:  0.0,
+		CostPer1MOut:        200.00,
+		ContextWindow:       1_000_000,
+		DefaultMaxTokens:    50000,
+		CanReason:           true,
+		SupportsAttachments: true,
+	},
+	GPT54Mini: {
+		ID:                  GPT54Mini,
+		Name:                "GPT-5.4 Mini",
+		Provider:            ProviderOpenAI,
+		APIModel:            "gpt-5.4-mini",
+		CostPer1MIn:         0.40,
+		CostPer1MInCached:   0.10,
+		CostPer1MOutCached:  0.0,
+		CostPer1MOut:        1.60,
+		ContextWindow:       1_000_000,
+		DefaultMaxTokens:    50000,
+		SupportsAttachments: true,
+	},
+	GPT54Nano: {
+		ID:                  GPT54Nano,
+		Name:                "GPT-5.4 Nano",
+		Provider:            ProviderOpenAI,
+		APIModel:            "gpt-5.4-nano",
+		CostPer1MIn:         0.10,
+		CostPer1MInCached:   0.025,
+		CostPer1MOutCached:  0.0,
+		CostPer1MOut:        0.40,
+		ContextWindow:       1_000_000,
+		DefaultMaxTokens:    50000,
+		SupportsAttachments: true,
+	},
 	GPT41: {
 		ID:                  GPT41,
 		Name:                "GPT 4.1",
